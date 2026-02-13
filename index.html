@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Евки💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: pink;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+}
+img {
+    width: 200px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+#accept {
+    background: hotpink;
+    color: white;
+    transform: scale(1);
+}
+#decline {
+    background: lightgray;
+    position: absolute;
+}
+#message {
+    margin-top: 15px;
+    color: hotpink;
+}
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 3s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(0); opacity:1; }
+    to { transform: translateY(-600px); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute gif">
+    
+    <h1>Евкаа будешь моей валентинкой? 💌</h1>
+    <button id="accept">Принять ❤️</button>
+    <button id="decline">Отклонить 💔</button>
+    <div id="message"></div>
+</div>
+
+<script>
+const decline = document.getElementById("decline");
+const accept = document.getElementById("accept");
+const message = document.getElementById("message");
+const card = document.getElementById("card");
+
+let scale = 1;
+let opacity = 1;
+
+// Летящие сердечки
+function heart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.top = window.innerHeight + "px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+}
+setInterval(heart,300);
+
+// Убегающая кнопка
+decline.onmouseover = function() {
+    decline.style.left = Math.random()*200 + "px";
+    decline.style.top = Math.random()*100 + "px";
+    message.innerText = "Ну пожалуйста, прими 🥺💔";
+
+    // Растущая кнопка
+    scale += 0.2;
+    accept.style.transform = `scale(${scale})`;
+
+    // Прозрачность кнопки "Отклонить"
+    opacity -= 0.1;
+    if(opacity <= 0){
+        decline.style.display = "none";
+    } else {
+        decline.style.opacity = opacity;
+    }
+}
+
+// Кнопка "Принять"
+accept.onclick = function() {
+    card.innerHTML = `
+    <img src="cat-tongue.gif">
+        <h1>Урааа! ❤️💖</h1>
+        <p>Ты теперь моя валентинка 😌</p>
+        
+    `;
+}; // <- ОБЯЗАТЕЛЬНО ставим ;
+</script>
+
+</body>
+</html>
